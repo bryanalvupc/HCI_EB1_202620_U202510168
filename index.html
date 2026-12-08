@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConectaParques - Inicio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación horizontal -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="#inicio" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>ConectaParques</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menú principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#sugerencias">Sugerencias</a>
+        <a href="#foro">Foro</a>
+        <a href="#ayuda">Ayuda</a>
+        <a href="#registro" class="btn-nav-registro">Registro</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main id="inicio" class="main-container">
+
+    <!-- Panel de sesión iniciada (visible solo al iniciar sesión) -->
+    <section id="sessionBanner" class="session-banner hidden">
+      <div class="session-info">
+        <p class="session-badge">Sesión iniciada</p>
+        <h2 id="welcomeUserTitle">¡Hola, Vecino!</h2>
+        <p id="welcomeUserDetails">Distrito: - | Teléfono: -</p>
+      </div>
+      <button type="button" id="btnLogout" class="btn-secondary">Cerrar sesión</button>
+    </section>
+
+    <!-- Sección de Registro e Iniciar Sesión lado a lado -->
+    <section id="registro" class="auth-grid">
+      
+      <!-- Columna Izquierda: Registro -->
+      <div class="card auth-card">
+        <div class="card-header">
+          <h2>Registro de Usuario</h2>
+          <p>Crea tu cuenta para descubrir y reportar espacios en tu distrito.</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regNombres">Nombres</label>
+              <input type="text" id="regNombres" placeholder="Ej. Juan Carlos" required>
+            </div>
+            <div class="form-group">
+              <label for="regApellidos">Apellidos</label>
+              <input type="text" id="regApellidos" placeholder="Ej. Pérez Gómez" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regCorreo">Correo electrónico</label>
+              <input type="email" id="regCorreo" placeholder="correo@ejemplo.com" required>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Contraseña</label>
+              <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regDistrito">Distrito</label>
+              <input type="text" id="regDistrito" placeholder="Ej. Miraflores, Surco..." required>
+            </div>
+            <div class="form-group">
+              <label for="regNumero">Número de teléfono</label>
+              <input type="tel" id="regNumero" placeholder="Ej. 987654321" required>
+            </div>
+          </div>
+
+          <div id="registerMessage" class="form-message hidden"></div>
+
+          <button type="submit" class="btn-primary full-width">Registrarme</button>
+        </form>
+      </div>
+
+      <!-- Columna Derecha: Iniciar Sesión -->
+      <div class="card auth-card login-card">
+        <div class="card-header">
+          <h2>Iniciar Sesión</h2>
+          <p>¿Ya tienes cuenta? Ingresa con tus datos registrados.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginCorreo">Correo electrónico</label>
+            <input type="email" id="loginCorreo" placeholder="correo@ejemplo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Contraseña</label>
+            <input type="password" id="loginPassword" placeholder="Ingresa tu contraseña" required>
+          </div>
+
+          <div id="loginMessage" class="form-message hidden"></div>
+
+          <button type="submit" class="btn-dark full-width">Ingresar</button>
+        </form>
+
+        <div class="registered-counter">
+          <span>Usuarios registrados en esta sesión:</span>
+          <strong id="userCountBadge">0</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Sección 1: Conoces lugares públicos (Texto a la izquierda / Imagen a la derecha) -->
+    <section id="sugerencias" class="feature-card">
+      <div class="feature-text">
+        <span class="tag">Exploración Vecinal</span>
+        <h2>¿Conoces lugares públicos en tu zona?</h2>
+        <p>
+          Ayuda a tu comunidad a identificar plazas, alamedas, miradores y espacios abiertos cerca de tu hogar. 
+          Comparte información actualizada sobre su estado, limpieza y accesibilidad para todos los vecinos.
+        </p>
+
+        <!-- Control para cambiar la ruta/URL de la imagen desde la web -->
+        <div class="url-input-group">
+          <input type="url" placeholder="Pega aquí la URL de una imagen (https://...)" data-img-target="img-publicos">
+          <button type="button" class="btn-url" data-img-target="img-publicos">Cargar imagen</button>
+        </div>
+      </div>
+
+      <div class="feature-image-box">
+        <!-- Reemplaza el valor de src="" por la ruta local (ej. "img/lugar.jpg") o URL de tu imagen -->
+        <img 
+          id="img-publicos" 
+          src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=800&q=80" 
+          alt="Lugares públicos en tu zona"
+        >
+      </div>
+    </section>
+
+    <!-- Sección 2: Parques de tu zona (Imagen a la izquierda / Texto a la derecha) -->
+    <section id="foro" class="feature-card">
+      <div class="feature-image-box">
+        <!-- Reemplaza el valor de src="" por la ruta local (ej. "img/parque.jpg") o URL de tu imagen -->
+        <img 
+          id="img-parques" 
+          src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?auto=format&fit=crop&w=800&q=80" 
+          alt="Parques de tu zona"
+        >
+      </div>
+
+      <div class="feature-text">
+        <span class="tag">Áreas Verdes</span>
+        <h2>Parques de tu zona</h2>
+        <p>
+          Descubre las áreas verdes disponibles en tu distrito para caminar, pasear con mascotas o descansar al aire libre. 
+          Participa en el foro vecinal para proponer mejoras en iluminación, riego y mantenimiento.
+        </p>
+
+        <div class="url-input-group">
+          <input type="url" placeholder="Pega aquí la URL de una imagen (https://...)" data-img-target="img-parques">
+          <button type="button" class="btn-url" data-img-target="img-parques">Cargar imagen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Espacios deportivos (Texto a la izquierda / Imagen a la derecha) -->
+    <section id="ayuda" class="feature-card">
+      <div class="feature-text">
+        <span class="tag">Deporte y Recreación</span>
+        <h2>Espacios deportivos</h2>
+        <p>
+          Ubica losas deportivas, canchas de fútbol, pistas de trote, ciclovías y gimnasios al aire libre en tu distrito. 
+          Consulta horarios recomendados y coordina actividades deportivas con otros vecinos.
+        </p>
+
+        <div class="url-input-group">
+          <input type="url" placeholder="Pega aquí la URL de una imagen (https://...)" data-img-target="img-deportivos">
+          <button type="button" class="btn-url" data-img-target="img-deportivos">Cargar imagen</button>
+        </div>
+      </div>
+
+      <div class="feature-image-box">
+        <!-- Reemplaza el valor de src="" por la ruta local (ej. "img/deporte.jpg") o URL de tu imagen -->
+        <img 
+          id="img-deportivos" 
+          src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=800&q=80" 
+          alt="Espacios deportivos en tu zona"
+        >
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>&copy; 2026 ConectaParques - Conectando vecinos con los espacios públicos de su distrito.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
